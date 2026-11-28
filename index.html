@@ -1,835 +1,300 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rubny Emile</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@400;600;700&family=Luckiest+Guy&display=swap" rel="stylesheet">
-    <style>
-
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg: #f7f5f2;
-            --text: #5a9f6f;
-            --title: #000000;
-            --sidebar: #c5c2ba;
-            --sidebar-dark: #8b8882;
-            --border: rgba(90, 159, 111, 0.2);
-            --font-serif: 'EB Garamond', Georgia, serif;
-            --font-mono: 'Courier Prime', monospace;
-        }
-
-        html, body { 
-            height: 100%;
-            width: 100%;
-            overflow-x: hidden;
-        }
-
-        body {
-            font-family: var(--font-serif);
-            background: var(--bg);
-            color: var(--text);
-            line-height: 1.85;
-            letter-spacing: 0.2px;
-            font-size: 18px;
-            display: flex;
-            flex-direction: column;
-            padding-top: 80px;
-        }
-
-        ::-webkit-scrollbar { width: 4px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--text); border-radius: 2px; opacity: 0.6; }
-
-        .container {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-        }
-
-        .main {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            width: 100%;
-        }
-
-        .sidebar {
-            width: 100%;
-            height: 80px;
-            background: linear-gradient(90deg, var(--sidebar) 0%, var(--sidebar-dark) 100%);
-            padding: 0 40px;
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid var(--border);
-            z-index: 9998;
-        }
-
-        .sidebar-brand {
-            font-family: var(--font-serif);
-            font-size: 14px;
-            font-style: italic;
-            letter-spacing: 0.5px;
-            color: var(--title);
-            opacity: 0.9;
-            cursor: pointer;
-            white-space: nowrap;
-        }
-
-        .sidebar-nav { 
-            flex: 1;
-            display: flex;
-            gap: 30px;
-            margin: 0 40px;
-            align-items: center;
-        }
-
-        .sidebar-footer {
-            font-family: var(--font-mono);
-            font-size: 10px;
-            letter-spacing: 1.5px;
-            color: var(--text);
-            opacity: 0.7;
-            white-space: nowrap;
-        }
-
-        .nav-section { 
-            position: relative;
-            margin: 0;
-        }
-
-        .nav-title {
-            font-family: var(--font-mono);
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            padding: 0;
-            transition: color 0.25s;
-            user-select: none;
-            white-space: nowrap;
-        }
-
-        .nav-title:hover { color: var(--title); }
-
-        .nav-items {
-            display: none;
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background: var(--sidebar);
-            border: 1px solid var(--border);
-            padding: 10px 15px;
-            margin-top: 10px;
-            z-index: 10000;
-            white-space: nowrap;
-        }
-
-        .nav-items.show { display: block; }
-
-        .nav-items a {
-            display: block;
-            text-decoration: none;
-            color: var(--text);
-            font-size: 11px;
-            font-family: var(--font-mono);
-            padding: 6px 0;
-            opacity: 0.65;
-            cursor: pointer;
-            transition: opacity 0.2s;
-            background: none !important;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        .nav-items a:hover { opacity: 1; }
-
-        .hero {
-            background: var(--bg);
-            padding: 80px 64px 60px;
-            text-align: center;
-            border-bottom: 1px solid var(--border);
-            position: relative;
-            width: 100%;
-            max-width: 900px;
-        }
-
-        .hero-eyebrow {
-            font-family: var(--font-mono);
-            font-size: 10px;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: var(--text);
-            opacity: 0.7;
-            margin-bottom: 20px;
-        }
-
-        .hero-title {
-            font-size: 52px;
-            font-weight: 400;
-            letter-spacing: 4px;
-            color: var(--title);
-            margin-bottom: 20px;
-            line-height: 1.1;
-        }
-
-        .hero-tagline {
-            font-size: 17px;
-            color: var(--text);
-            font-style: italic;
-            letter-spacing: 0.5px;
-        }
-
-        .hero-poem-body {
-            max-width: 700px;
-            margin: 0 auto 30px;
-            font-size: 16px;
-            line-height: 2;
-            white-space: pre-line;
-            color: var(--text);
-        }
-
-        .hero-poem-link {
-            color: var(--text);
-            text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            letter-spacing: 2px;
-            cursor: pointer;
-            opacity: 0.7;
-            transition: opacity 0.2s;
-        }
-
-        .hero-poem-link:hover { opacity: 1; }
-
-        .content {
-            padding: 60px 64px;
-            max-width: 820px;
-            width: 100%;
-            margin: 0 auto;
-        }
-
-        .content-header {
-            display: flex;
-            align-items: baseline;
-            gap: 16px;
-            margin-bottom: 44px;
-            padding-bottom: 20px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .content-header h2 {
-            font-size: 30px;
-            font-weight: 400;
-            letter-spacing: 1.5px;
-            color: var(--title);
-        }
-
-        .content-count {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            color: var(--text);
-            letter-spacing: 1px;
-        }
-
-        .item {
-            margin-bottom: 2px;
-            padding: 2px 8px 2px;
-            background: transparent;
-            border-left: 2px solid var(--text);
-            position: relative;
-            transition: transform 0.22s ease, background 0.22s ease;
-        }
-
-        .item:hover {
-            transform: translateX(5px);
-            background: rgba(90, 159, 111, 0.06);
-        }
-
-        .item:hover .item-title { color: var(--title); }
-        .item:hover .item-meta { color: var(--title); opacity: 1; }
-        .item:hover .item-preview { color: var(--text); }
-        .item:hover .read-more { color: var(--title); letter-spacing: 2px; }
-
-        .item-title {
-            font-family: var(--font-mono);
-            font-size: 14px;
-            font-weight: 500;
-            letter-spacing: 1.2px;
-            color: var(--title);
-            margin-bottom: 1px;
-        }
-
-        .item-meta {
-            font-family: var(--font-mono);
-            font-size: 9px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text);
-            opacity: 0.7;
-            margin-bottom: 2px;
-        }
-
-        .item-preview {
-            font-size: 13px;
-            font-weight: 300;
-            font-style: italic;
-            color: var(--text);
-            line-height: 1.5;
-            margin-bottom: 2px;
-        }
-
-        .read-more {
-            font-family: var(--font-mono);
-            font-size: 9px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text);
-            text-decoration: none;
-            opacity: 0.75;
-            cursor: pointer;
-            transition: opacity 0.2s, letter-spacing 0.2s;
-        }
-
-        .read-more:hover {
-            opacity: 1;
-            letter-spacing: 1.5px;
-        }
-
-        .drawer {
-            display: none;
-            background: transparent;
-            padding: 28px 0;
-            margin-top: 16px;
-            border: none;
-            border-left: 2px solid var(--text);
-            position: relative;
-        }
-
-        .drawer.active { display: block; animation: fadeUp 0.3s ease; }
-
-        .drawer-body {
-            font-size: 17px;
-            line-height: 2.1;
-            white-space: pre-line;
-            color: var(--text);
-            opacity: 0.95;
-        }
-
-        .drawer-close {
-            display: inline-block;
-            margin-top: 28px;
-            font-family: var(--font-mono);
-            font-size: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--text);
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .drawer-close:hover { color: var(--title); }
-
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 10001;
-            align-items: center;
-            justify-content: center;
-            backdrop-filter: blur(4px);
-        }
-
-        .modal-overlay.active { display: flex; }
-
-        .modal {
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-top: 2px solid var(--text);
-            padding: 44px 48px;
-            width: 360px;
-            max-width: 90vw;
-            animation: fadeUp 0.25s ease;
-        }
-
-        .modal-eyebrow {
-            font-family: var(--font-mono);
-            font-size: 10px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--text);
-            opacity: 0.7;
-            margin-bottom: 12px;
-        }
-
-        .modal h3 {
-            font-size: 22px;
-            font-weight: 400;
-            font-style: italic;
-            color: var(--title);
-            margin-bottom: 8px;
-        }
-
-        .modal p {
-            font-size: 13px;
-            color: var(--text);
-            line-height: 1.6;
-            margin-bottom: 28px;
-        }
-
-        .modal input {
-            width: 100%;
-            background: rgba(90, 159, 111, 0.05);
-            border: 1px solid var(--border);
-            border-bottom: 2px solid var(--text);
-            color: var(--title);
-            font-family: var(--font-mono);
-            font-size: 14px;
-            letter-spacing: 2px;
-            padding: 12px 14px;
-            outline: none;
-            margin-bottom: 20px;
-            transition: border-color 0.2s;
-        }
-
-        .modal input:focus { border-bottom-color: var(--title); }
-        .modal input::placeholder { color: var(--text); opacity: 0.5; letter-spacing: 1px; }
-
-        .modal-error {
-            display: none;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            letter-spacing: 1px;
-            color: #c54545;
-            margin-bottom: 16px;
-        }
-
-        .modal-error.show { display: block; }
-
-        .modal-actions {
-            display: flex;
-            gap: 12px;
-            align-items: center;
-        }
-
-        .btn-enter {
-            font-family: var(--font-mono);
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            background: transparent;
-            border: 1px solid var(--text);
-            color: var(--text);
-            padding: 10px 22px;
-            cursor: pointer;
-            transition: background 0.2s, color 0.2s;
-        }
-
-        .btn-enter:hover {
-            background: var(--text);
-            color: white;
-        }
-
-        .btn-cancel {
-            font-family: var(--font-mono);
-            font-size: 10px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            background: transparent;
-            border: none;
-            color: var(--text);
-            padding: 10px 0;
-            cursor: pointer;
-            transition: color 0.2s;
-        }
-
-        .btn-cancel:hover { color: var(--title); }
-
-        .footer {
-            margin-top: auto;
-            background: var(--bg);
-            padding: 44px 64px;
-            text-align: center;
-            border-top: 1px solid var(--border);
-            width: 100%;
-            max-width: 820px;
-        }
-
-        .footer p {
-            font-size: 14px;
-            font-style: italic;
-            color: var(--text);
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .footer-link {
-            display: inline-block;
-            background: transparent;
-            border: 1px solid var(--text);
-            color: var(--text);
-            padding: 11px 28px;
-            text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 10px;
-            letter-spacing: 2.5px;
-            text-transform: uppercase;
-            transition: background 0.25s, color 0.25s;
-        }
-
-        .footer-link:hover {
-            background: var(--text);
-            color: white;
-        }
-
-        .page { display: none; }
-        .page.active { display: block; }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 768px) {
-            body { padding-top: 100px; }
-            
-            .sidebar {
-                height: 100px;
-                flex-wrap: wrap;
-                padding: 10px 20px;
-                justify-content: flex-start;
-            }
-
-            .sidebar-brand {
-                width: 100%;
-                margin-bottom: 8px;
-                font-size: 12px;
-            }
-
-            .sidebar-nav {
-                width: 100%;
-                gap: 15px;
-                margin: 0;
-                flex-wrap: wrap;
-            }
-
-            .sidebar-footer {
-                position: fixed;
-                bottom: 10px;
-                right: 20px;
-                font-size: 9px;
-            }
-
-            .hero { padding: 60px 20px 40px; }
-            .hero-title { font-size: 36px; }
-            .content { padding: 30px 20px; }
-            .drawer { padding: 20px 0; }
-            .footer { padding: 30px 20px; }
-        }
-
-        @media (max-width: 480px) {
-            body { padding-top: 120px; }
-            
-            .sidebar {
-                height: auto;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 10px;
-            }
-
-            .sidebar-nav {
-                flex-direction: column;
-                gap: 8px;
-            }
-
-            .nav-title { font-size: 9px; }
-            .nav-items a { font-size: 10px; }
-
-            .hero-title { font-size: 28px; }
-            .hero { padding: 40px 16px 30px; }
-            .content { padding: 20px 16px; }
-            .content-header h2 { font-size: 24px; }
-        }
-
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rubny Emile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EAE5DA; --surface:#e0dacd; --hover:#d6cfc0; --text:#343633; --muted:#5f6155;
+  --accent:#653F43; --olive:#77796B; --brown:#88776A; --line:rgba(52,54,51,.16);
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --r:14px; color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --bg:#2b2d2a; --surface:#343633; --hover:#3e403c; --text:#EAE5DA; --muted:#b7b3a5;
+  --accent:#c9a0a4; --line:rgba(234,229,218,.16); color-scheme:dark;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#2b2d2a; --surface:#343633; --hover:#3e403c; --text:#EAE5DA; --muted:#b7b3a5;
+    --accent:#c9a0a4; --line:rgba(234,229,218,.16); color-scheme:dark;
+  }
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.8;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;transition:background .3s,color .3s}
+a,button{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+/* header */
+.top{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:22px 40px;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--serif);font-style:italic;font-size:22px;letter-spacing:.3px;margin-right:auto}
+.top nav{display:flex;gap:6px;flex-wrap:wrap}
+.top nav a{padding:6px 12px;border-radius:999px;font-size:14px;color:var(--muted);text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.top nav a:hover,.top nav a.on{background:var(--hover);color:var(--text)}
+.mode{width:30px;height:30px;border-radius:50%;font-size:14px;color:var(--muted);opacity:.7;transition:opacity .2s,background .2s}
+.mode:hover{opacity:1;background:var(--hover)}
+
+/* pages */
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:56px 40px}
+.page{display:none}.page.active{display:block}
+h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.3px}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:36px}
+.head h2{font-size:38px;line-height:1.15}
+.head span{font-size:14px;color:var(--muted)}
+.hero{text-align:center;max-width:640px;margin:0 auto 64px}
+.hero h1{font-size:34px;font-style:italic;margin-bottom:22px}
+.hero .body{font-family:var(--serif);font-size:20px;line-height:1.9;white-space:pre-line}
+.hero button{margin-top:22px;font-size:14px;color:var(--muted);padding:6px 14px;border-radius:999px}
+.hero button:hover{background:var(--hover);color:var(--text)}
+
+/* shared interactive rows */
+.item{display:block;width:100%;text-align:left;padding:14px 18px;margin-bottom:6px;border-radius:var(--r);transition:background .25s}
+.item:hover,.item:focus-visible,.item:active{background:var(--hover)}
+.item .t{font-family:var(--serif);font-size:23px;line-height:1.3}
+.item .m{font-size:13px;color:var(--muted)}
+.item .p{font-size:15px;color:var(--muted);margin-top:2px;font-weight:300}
+.drawer{display:none;padding:10px 18px 30px;max-width:66ch}
+.drawer.open{display:block}
+.drawer .body{white-space:pre-line;font-size:17px;line-height:1.95}
+.drawer.verse .body{font-family:var(--serif);font-size:20px;line-height:1.85}
+
+/* poetry: rainfall */
+.rain{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:8px;align-items:start}
+.poem{border-radius:var(--r);padding:22px 24px;background:var(--surface);text-align:left;transition:background .25s;width:100%}
+.poem:hover,.poem:focus-visible,.poem:active{background:var(--hover)}
+.poem h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:2px}
+.poem .m{font-size:13px;color:var(--muted);margin-bottom:12px}
+.poem .v{font-family:var(--serif);font-size:18px;line-height:1.75;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}
+.poem.open .v{-webkit-line-clamp:unset;overflow:visible}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 12px}
+.tools button{font-size:14px;color:var(--muted);padding:6px 14px;border-radius:999px;background:var(--surface)}
+.tools button:hover{background:var(--hover);color:var(--text)}
+.archive{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.archive h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:14px}
+
+/* modal */
+.veil{display:none;position:fixed;inset:0;background:rgba(20,20,18,.55);z-index:20;align-items:center;justify-content:center;padding:20px}
+.veil.on{display:flex}
+.box{background:var(--bg);border-radius:var(--r);padding:34px;width:360px;max-width:100%}
+.box h3{font-family:var(--serif);font-weight:400;font-size:26px;margin-bottom:6px}
+.box p{font-size:15px;color:var(--muted);margin-bottom:18px}
+.box input{width:100%;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:inherit;margin-bottom:10px}
+.err{display:none;font-size:14px;color:var(--accent);margin-bottom:10px}.err.on{display:block}
+.row{display:flex;gap:10px}
+.row button{padding:9px 18px;border-radius:999px;background:var(--surface)}
+.row button:hover{background:var(--hover)}
+
+footer{padding:36px 40px;text-align:center;border-top:1px solid var(--line);font-size:15px;color:var(--muted)}
+footer a{color:var(--text);text-underline-offset:4px}
+.about p{max-width:60ch;margin-bottom:20px}
+
+@media (max-width:760px){
+  .top{padding:16px 20px;gap:10px}
+  main{padding:36px 20px}
+  .rain{display:block}
+  .poem{margin-bottom:16px}
+  .head h2{font-size:32px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 
-<div class="modal-overlay" id="passwordModal">
-    <div class="modal">
-        <div class="modal-eyebrow">Protected</div>
-        <h3 id="modalTitle">Letters</h3>
-        <p id="modalDesc">This section is private. Enter the password to continue.</p>
-        <input type="password" id="passwordInput" placeholder="password" autocomplete="off" onkeydown="if (event.key === 'Enter') submitPassword()">
-        <div class="modal-error" id="modalError">incorrect. try again.</div>
-        <div class="modal-actions">
-            <button class="btn-enter" onclick="submitPassword()">Enter →</button>
-            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
-        </div>
-    </div>
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="vt">
+  <div class="box">
+    <h3 id="vt">Letters</h3>
+    <p>This section is private. Enter the password to continue.</p>
+    <input type="password" id="pw" placeholder="password" autocomplete="off" aria-label="Password">
+    <div class="err" id="err" role="alert">That wasn't it. Try again.</div>
+    <div class="row"><button onclick="submitPw()">Enter</button><button onclick="closeVeil()">Cancel</button></div>
+  </div>
 </div>
 
-<aside class="sidebar" id="sidebar">
-    <div class="sidebar-brand" onclick="location.reload()">Rubny Emile</div>
-    <nav class="sidebar-nav">
-        <div class="nav-section">
-            <div class="nav-title" onclick="toggleNav(this)">Poetry <span class="nav-arrow">▼</span></div>
-            <div class="nav-items"><a onclick="showPage('poetry')">Poems</a></div>
-        </div>
-        <div class="nav-section">
-            <div class="nav-title" onclick="toggleNav(this)">Opinions <span class="nav-arrow">▼</span></div>
-            <div class="nav-items"><a onclick="showPage('opinions')">Opinions</a></div>
-        </div>
-        <div class="nav-section">
-            <div class="nav-title" onclick="toggleNav(this)">Reviews <span class="nav-arrow">▼</span></div>
-            <div class="nav-items"><a onclick="showPage('reviews')">Books &amp; Films</a></div>
-        </div>
-        <div class="nav-section">
-            <div class="nav-title" onclick="toggleNav(this)">Recipes <span class="nav-arrow">▼</span></div>
-            <div class="nav-items"><a onclick="showPage('recipes')">Recipes</a></div>
-        </div>
-        <div class="nav-section">
-            <div class="nav-title" onclick="toggleNav(this)">Letters <span class="nav-arrow">▼</span></div>
-            <div class="nav-items" id="letters-nav"></div>
-        </div>
-        <div class="nav-section">
-            <div class="nav-title" onclick="toggleNav(this)">About <span class="nav-arrow">▼</span></div>
-            <div class="nav-items"><a onclick="showPage('about')">Who I Am</a></div>
-        </div>
-    </nav>
-    <div class="sidebar-footer">© 2026</div>
-</aside>
+<header class="top">
+  <a class="brand" href="#" onclick="go('home');return false" style="text-decoration:none">Rubny Emile</a>
+  <nav id="nav" aria-label="Main">
+    <a data-p="poetry" href="#poetry">Poetry</a>
+    <a data-p="opinions" href="#opinions">Opinions</a>
+    <a data-p="reviews" href="#reviews">Reviews</a>
+    <a data-p="recipes" href="#recipes">Recipes</a>
+    <a data-p="letters" href="#letters">Letters</a>
+    <a data-p="about" href="#about">About</a>
+  </nav>
+  <button class="mode" id="mode" aria-label="Switch between light and night mode" title="Night mode">◐</button>
+</header>
 
-<div class="container">
-    <main class="main">
-        <header class="hero" id="hero">
-            <div class="hero-eyebrow">a personal space</div>
-            <h1 class="hero-title">welcome</h1>
-            <p class="hero-tagline">everyday i try</p>
-        </header>
-        <div id="pages"></div>
-        <footer class="footer">
-            <p>Questions? Thoughts? Want to berate me further?</p>
-            <a href="mailto:contact@rubnyemile.com" class="footer-link">Get In Touch</a>
-        </footer>
-    </main>
-</div>
+<main id="main"></main>
+
+<footer>Questions? Thoughts? Want to berate me further? <a href="mailto:contact@rubnyemile.com">Write to me</a>. &nbsp;© 2026</footer>
 
 <script>
-    let data = {};
-    let pendingId = null;
-    let pendingCat = null;
+let data = {}, pendingCat = null, pendingId = null, shown = [];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const safe = (fn) => { try { return fn(); } catch (e) { return null; } };
 
-    document.addEventListener('DOMContentLoaded', async () => {
-        await loadContent();
-        renderPages();
-        populateLettersNav();
-        showFeaturedPoem();
-    });
+/* theme */
+function setTheme(t){ document.documentElement.setAttribute('data-theme', t); safe(() => localStorage.setItem('theme', t)); }
+(function(){
+  const saved = safe(() => localStorage.getItem('theme'));
+  if (saved) document.documentElement.setAttribute('data-theme', saved);
+  $('#mode').addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') ||
+      (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    setTheme(cur === 'dark' ? 'light' : 'dark');
+  });
+})();
 
-    async function loadContent() {
-        try {
-            const res = await fetch('content.json');
-            data = await res.json();
-        } catch (e) {
-            console.error('Could not load content.json', e);
-            document.getElementById('pages').innerHTML = '<div class="content"><p>Error loading content. Please refresh.</p></div>';
-        }
+/* poem selection: recent work is favoured, older work still surfaces */
+const RECENT = 8, N = 6;
+function pickPoems(n) {
+  const all = data.poetry || [];
+  if (all.length <= n) return all.slice().sort(() => Math.random() - .5);
+  const last = safe(() => localStorage.getItem('lastPoems')) || '';
+  let best = [];
+  for (let tries = 0; tries < 6; tries++) {
+    const pool = all.map((p, i) => ({ p, w: i >= all.length - RECENT ? 5 : 1 }));
+    const out = [];
+    while (out.length < n) {
+      const total = pool.reduce((a, x) => a + x.w, 0);
+      let r = Math.random() * total, k = 0;
+      for (; k < pool.length - 1; k++) { r -= pool[k].w; if (r <= 0) break; }
+      out.push(pool.splice(k, 1)[0].p);
     }
+    best = out;
+    if (out.map(p => p.id).sort().join() !== last) break;
+  }
+  safe(() => localStorage.setItem('lastPoems', best.map(p => p.id).sort().join()));
+  return best;
+}
 
-    function renderPages() {
-        document.getElementById('pages').innerHTML = [
-            renderPoetry(),
-            renderOpinions(),
-            renderPlaceholder('reviews', 'Reviews', 'Books &amp; Films'),
-            renderPlaceholder('recipes', 'Recipes', 'All Recipes'),
-            renderLettersHub(),
-            ...renderLetters(),
-            renderAbout(),
-        ].join('');
-    }
+/* irregular positions; each poem keeps its own box so nothing overlaps */
+const SLOTS = [[1,5],[7,5],[3,6],[8,5],[1,4],[6,6],[2,5],[7,4],[4,5]];
+function rainHTML(poems) {
+  const slots = SLOTS.slice().sort(() => Math.random() - .5);
+  return poems.map((p, i) => {
+    const [s, w] = slots[i % slots.length];
+    const drop = Math.floor(Math.random() * 56);
+    return `<button class="poem" style="grid-column:${s} / span ${w};margin-top:${drop}px" aria-expanded="false" onclick="togglePoem(this)">
+      <h3>${esc(p.title)}</h3><div class="m">${esc(p.date)}</div><div class="v">${esc(p.text)}</div></button>`;
+  }).join('');
+}
+function togglePoem(el){
+  const open = el.classList.toggle('open');
+  el.setAttribute('aria-expanded', open);
+}
 
-    function renderPoetry() {
-        const poems = data.poetry || [];
-        return page('poetry', 'Poetry', `${poems.length} poems`,
-            poems.map(poem => `${card({title: poem.title, meta: poem.date, preview: poem.preview, action: `toggleDrawer('poem-${poem.id}')`, label: 'Read Full Poem →'})}${drawer(`poem-${poem.id}`, poem.text)}`).join('')
-        );
-    }
+/* render */
+function row(t, m, p, onclick, id) {
+  return `<button class="item" aria-expanded="false" onclick="${onclick}"><div class="t">${esc(t)}</div>${m ? `<div class="m">${esc(m)}</div>` : ''}${p ? `<div class="p">${esc(p)}</div>` : ''}</button>${id ? `<div class="drawer" id="${id}"></div>` : ''}`;
+}
+function page(id, title, count, body) {
+  return `<section class="page" id="${id}"><div class="head"><h2>${esc(title)}</h2>${count ? `<span>${esc(count)}</span>` : ''}</div>${body}</section>`;
+}
+function fillDrawer(id, text, verse) {
+  const d = document.getElementById(id);
+  if (d && !d.innerHTML) d.innerHTML = `<div class="body">${esc(text)}</div>`;
+  if (d && verse) d.classList.add('verse');
+}
+function toggleDrawer(btn, id, text, verse) {
+  fillDrawer(id, text, verse);
+  const d = document.getElementById(id);
+  const open = d.classList.toggle('open');
+  btn.setAttribute('aria-expanded', open);
+}
+const reg = {}; // drawer text registry, avoids putting essays in attributes
+function drawerRow(kind, item, verse) {
+  const id = kind + '-' + item.id;
+  reg[id] = [item.text, verse];
+  return row(item.title, item.date, item.preview, `toggleDrawer(this,'${id}',...reg['${id}'])`, id);
+}
 
-    function renderOpinions() {
-        const opinions = data.opinions || [];
-        return page('opinions', 'Opinions', `${opinions.length} essays`,
-            opinions.map(op => `${card({title: op.title, meta: op.date, preview: op.preview, action: op.text ? `toggleDrawer('opinion-${op.id}')` : null, label: op.text ? 'Read More →' : 'Coming Soon →'})}${op.text ? drawer(`opinion-${op.id}`, op.text) : ''}`).join('')
-        );
-    }
+function build() {
+  const poems = data.poetry || [], ops = data.opinions || [], cats = data.letter_categories || [];
+  const first = pickPoems(1)[0];
+  shown = pickPoems(N);
+  const home = `<section class="page" id="home"><div class="hero">${first ? `<h1>${esc(first.title)}</h1><div class="body">${esc(first.text)}</div><button onclick="go('poetry')">More poems</button>` : '<h1>welcome</h1>'}</div></section>`;
 
-    function renderLettersHub() {
-        const jsonCategories = data.letter_categories || [];
-        const defaultCategories = [
-            {id: 'ziwi', name: 'Ziwi the Kiwi', description: 'Enter password to read.'},
-            {id: 'aicsa', name: 'Aicsa', description: 'Enter password to read.'},
-            {id: 'rubny', name: 'Rubny', description: 'Enter password to read.'},
-            {id: 'people', name: 'People', description: 'Enter password to read.'},
-            {id: 'things', name: 'Things', description: 'Enter password to read.'},
-        ];
-        const jsonIds = jsonCategories.map(c => c.id);
-        const categories = [...jsonCategories, ...defaultCategories.filter(c => !jsonIds.includes(c.id))];
-        const cards = categories.map(cat => `<div class="item letter-hub-item" onclick="promptCategoryPassword('${cat.id}')"><div class="item-title">${cat.name}</div><div class="item-meta">Protected · ${cat.letters ? cat.letters.length : 0} letter${cat.letters && cat.letters.length !== 1 ? 's' : ''}</div><div class="item-preview">${cat.description || 'Enter password to read.'}</div><a class="read-more">Open →</a></div>`).join('');
-        return page('letters', 'Letters', `${categories.length} collections`, cards);
-    }
+  const poetry = page('poetry', 'Poetry', `${poems.length} poems`,
+    `<div class="rain" id="rain">${rainHTML(shown)}</div>
+     <div class="tools"><button onclick="reshuffle()">Show different poems</button><button onclick="rabbit()">Fall down the rabbit hole</button></div>
+     <div class="archive"><h3>All poems</h3>${poems.slice().reverse().map(p => drawerRow('poem', p, true)).join('')}</div>`);
 
-    function renderLetters() {
-        const categories = data.letter_categories || [];
-        return categories.map(cat => {
-            const letters = cat.letters || [];
-            const items = letters.length
-                ? letters.map(letter => `${card({title: letter.title, meta: `${letter.date} · Protected`, preview: letter.preview, action: `promptLetterPassword('${letter.id}')`, label: 'Read Letter →'})}${drawer(`letter-${letter.id}`, letter.text)}`).join('')
-                : card({title: 'Coming Soon', meta: 'Protected', preview: 'Letters will appear here.'});
-            return page(cat.id, cat.name, `${letters.length} letter${letters.length !== 1 ? 's' : ''}`, items);
-        });
-    }
+  const opinions = page('opinions', 'Opinions', `${ops.length} essays`, ops.slice().reverse().map(o => drawerRow('op', o, false)).join(''));
+  const soon = (id, t) => page(id, t, '', `<p style="color:var(--muted)">Nothing here yet.</p>`);
 
-    function renderPlaceholder(id, title, label) {
-        return page(id, title, 'coming soon', card({title: 'Coming Soon', meta: '2026', preview: `${label} will be added here.`}));
-    }
+  const hub = page('letters', 'Letters', `${cats.length} collections`, cats.map(c =>
+    row(c.name, `Private · ${(c.letters || []).length} letters`, c.description, `askCat('${esc(c.id)}')`)).join(''));
+  const catPages = cats.map(c => page(c.id, c.name, '', (c.letters || []).length
+    ? c.letters.map(l => { const id = 'letter-' + l.id; reg[id] = [l.text, false];
+        return row(l.title, l.date, l.preview, `askLetter('${esc(l.id)}')`, id); }).join('')
+    : `<p style="color:var(--muted)">No letters yet.</p>`)).join('');
 
-    function renderAbout() {
-        return page('about', 'About', '', `<p style="margin-bottom:22px; font-size:15px; color:var(--text); opacity:0.85; line-height:1.9;">I am trying. Most days I fail. Some days I get close. But I keep going.</p><p style="margin-bottom:22px; font-size:15px; color:var(--text); line-height:1.9;">This space exists for those who are also trying. For scouts and thinkers. For anyone brave enough to keep an open mind in a world that resists it.</p><p style="font-size:15px; color:var(--text); line-height:1.9;">I don't have all the answers. In fact, I have very few. But I'm willing to sit in the uncertainty with you and figure it out together.</p>`);
-    }
+  const about = page('about', 'About', '', `<div class="about"><p>I am trying. Most days I fail. Some days I get close. But I keep going.</p><p>This space exists for those who are also trying. For scouts and thinkers. For anyone brave enough to keep an open mind in a world that resists it.</p><p>I don't have all the answers. In fact, I have very few. But I'm willing to sit in the uncertainty with you and figure it out together.</p></div>`);
 
-    function page(id, title, count, body) {
-        return `<div class="page" id="${id}-page"><div class="content"><div class="content-header"><h2>${title}</h2>${count ? `<span class="content-count">${count}</span>` : ''}</div>${body}</div></div>`;
-    }
+  $('#main').innerHTML = home + poetry + opinions + soon('reviews', 'Reviews') + soon('recipes', 'Recipes') + hub + catPages + about;
+}
 
-    function card({title, meta, preview, action, label}) {
-        const link = action ? `<a class="read-more" onclick="${action}">${label}</a>` : label ? `<a class="read-more">${label}</a>` : '';
-        return `<div class="item"><div class="item-title">${title}</div>${meta ? `<div class="item-meta">${meta}</div>` : ''}${preview ? `<div class="item-preview">${preview}</div>` : ''}${link}</div>`;
-    }
+function reshuffle(){ shown = pickPoems(N); $('#rain').innerHTML = rainHTML(shown); }
 
-    function drawer(id, text) {
-        return `<div class="drawer" id="${id}"><div class="drawer-body">${text}</div><span class="drawer-close" onclick="toggleDrawer('${id}')">← Close</span></div>`;
-    }
+function rabbit() {
+  const pool = [...(data.poetry || []).map(p => ['poem', 'poetry', p, true]), ...(data.opinions || []).map(o => ['op', 'opinions', o, false])];
+  if (!pool.length) return;
+  const [kind, pg, item, verse] = pool[Math.floor(Math.random() * pool.length)];
+  go(pg);
+  const id = kind + '-' + item.id, d = document.getElementById(id);
+  if (!d) return;
+  fillDrawer(id, item.text, verse);
+  d.classList.add('open');
+  if (d.previousElementSibling) d.previousElementSibling.setAttribute('aria-expanded', 'true');
+  setTimeout(() => d.scrollIntoView({ behavior: 'smooth', block: 'center' }), 60);
+}
 
-    function showPage(pageId) {
-        document.getElementById('hero').style.display = 'none';
-        document.querySelectorAll('.page').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.drawer').forEach(el => el.classList.remove('active'));
-        document.querySelectorAll('.nav-items').forEach(el => el.classList.remove('show'));
-        document.querySelectorAll('.nav-arrow').forEach(el => el.classList.remove('open'));
-        const target = document.getElementById(pageId + '-page');
-        if (target) target.classList.add('active');
-        window.scrollTo({top: 0, behavior: 'smooth'});
-    }
+/* navigation: plain hashes, e.g. #poetry */
+function go(id) {
+  const el = document.getElementById(id) || document.getElementById('home');
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.p === el.id));
+  if (location.hash !== '#' + el.id && el.id !== 'home') safe(() => history.replaceState(null, '', '#' + el.id));
+  window.scrollTo({ top: 0 });
+}
+addEventListener('hashchange', () => go(location.hash.slice(1) || 'home'));
 
-    function toggleNav(el) {
-        const items = el.nextElementSibling;
-        const isOpen = items.classList.contains('show');
-        document.querySelectorAll('.nav-items').forEach(i => i.classList.remove('show'));
-        document.querySelectorAll('.nav-arrow').forEach(a => a.classList.remove('open'));
-        if (!isOpen) {
-            items.classList.add('show');
-            el.querySelector('.nav-arrow').classList.add('open');
-        }
-    }
+/* letters: password prompt (unchanged behaviour) */
+function openVeil(title){ $('#vt').textContent = title; $('#pw').value = ''; $('#err').classList.remove('on'); $('#veil').classList.add('on'); setTimeout(() => $('#pw').focus(), 40); }
+function closeVeil(){ $('#veil').classList.remove('on'); pendingCat = pendingId = null; }
+function askCat(id){ pendingCat = id; pendingId = null; openVeil((data.letter_categories.find(c => c.id === id) || {}).name || 'Private'); }
+function askLetter(id){ pendingId = id; pendingCat = null; openVeil('Letter'); }
+function expected() {
+  if (pendingCat) return (data.letter_categories.find(c => c.id === pendingCat) || {}).password;
+  for (const c of data.letter_categories || []) { const l = (c.letters || []).find(x => x.id === pendingId); if (l) return l.password; }
+}
+function submitPw() {
+  const ok = expected(), v = $('#pw').value;
+  if (ok && v && v.toLowerCase() === String(ok).toLowerCase()) {
+    const cat = pendingCat, lid = pendingId; closeVeil();
+    if (cat) go(cat);
+    else { const id = 'letter-' + lid; fillDrawer(id, reg[id][0], false); const d = document.getElementById(id); d.classList.add('open'); d.previousElementSibling.setAttribute('aria-expanded', 'true'); }
+  } else { $('#err').classList.add('on'); $('#pw').value = ''; $('#pw').focus(); }
+}
+$('#pw').addEventListener('keydown', e => { if (e.key === 'Enter') submitPw(); if (e.key === 'Escape') closeVeil(); });
+$('#veil').addEventListener('click', e => { if (e.target.id === 'veil') closeVeil(); });
 
-    function toggleDrawer(id) {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.toggle('active');
-        if (el.classList.contains('active')) {
-            setTimeout(() => el.scrollIntoView({behavior: 'smooth', block: 'nearest'}), 100);
-        }
-    }
-
-    function populateLettersNav() {
-        const nav = document.getElementById('letters-nav');
-        if (!nav) return;
-        nav.innerHTML = `<a onclick="showPage('letters')">All Collections</a>`;
-    }
-
-    function showFeaturedPoem() {
-        const poems = data.poetry;
-        if (!poems || poems.length === 0) return;
-        const poem = poems[Math.floor(Math.random() * poems.length)];
-        const hero = document.getElementById('hero');
-        hero.innerHTML = `<div class="hero-eyebrow">featured this moment</div><h1 class="hero-title" style="font-size:32px; margin-bottom:30px;">${poem.title}</h1><div class="hero-poem-body">${poem.text}</div><a class="hero-poem-link" onclick="showPage('poetry')">View All Poems →</a>`;
-    }
-
-    function promptCategoryPassword(catId) {
-        const cat = data.letter_categories?.find(c => c.id === catId);
-        pendingCat = catId;
-        pendingId = null;
-        openModal(cat?.name || 'Protected');
-    }
-
-    function promptLetterPassword(letterId) {
-        pendingId = letterId;
-        pendingCat = null;
-        openModal('Letter');
-    }
-
-    function openModal(title) {
-        document.getElementById('modalTitle').textContent = title;
-        document.getElementById('passwordInput').value = '';
-        document.getElementById('modalError').classList.remove('show');
-        document.getElementById('passwordModal').classList.add('active');
-        setTimeout(() => document.getElementById('passwordInput').focus(), 50);
-    }
-
-    function closeModal() {
-        document.getElementById('passwordModal').classList.remove('active');
-        pendingId = null;
-        pendingCat = null;
-    }
-
-    function submitPassword() {
-        const input = document.getElementById('passwordInput').value;
-        const correct = resolvePassword();
-        if (correct && input && input.toLowerCase() === correct.toLowerCase()) {
-            closeModal();
-            if (pendingCat) showPage(pendingCat);
-            else if (pendingId) toggleDrawer('letter-' + pendingId);
-            pendingCat = null;
-            pendingId = null;
-        } else {
-            document.getElementById('modalError').classList.add('show');
-            document.getElementById('passwordInput').value = '';
-            document.getElementById('passwordInput').focus();
-        }
-    }
-
-    function resolvePassword() {
-        if (pendingCat) {
-            return data.letter_categories?.find(c => c.id === pendingCat)?.password;
-        }
-        if (pendingId) {
-            for (const cat of data.letter_categories || []) {
-                const letter = cat.letters?.find(l => l.id === pendingId);
-                if (letter) return letter.password;
-            }
-        }
-        return null;
-    }
-
-    document.getElementById('passwordModal').addEventListener('click', function (e) {
-        if (e.target === this) closeModal();
-    });
+/* start */
+(async () => {
+  try { data = await (await fetch('content.json')).json(); }
+  catch (e) { $('#main').innerHTML = '<p>The content did not load. Refresh the page to try again.</p>'; return; }
+  build();
+  go(location.hash.slice(1) || 'home');
+})();
 </script>
 </body>
 </html>
