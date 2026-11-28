@@ -153,64 +153,63 @@
       "date": "2025",
       "preview": "Do I carry it on my back? Or hold it in my hands?",
       "text": "Do I carry it on my back?\nOr hold it in my hands?\nPain\nHow does it make you feel?\nWhere does it make you feel?\nPain\nDo you even feel anything at all?\nDo you remember what it felt like?\nPain\nI remember nothing\nBut I remember pain."
-    }
-  ],
+    },
    {
-  "id": "afinalact",
-  "title": "A Final Act",
-  "date": "",
-  "preview": "Do not ask me about truth, if all is balanced.",
-  "text": "Do not ask me about truth,\nIf all is balanced.\nI am tilted to the core.\n\nEvery decision is counterargued,\nAnd hope dies with a breath.\nNo greater enemy than the self, the self-aware.\n\nCompassion does not reside here.\nHave I given up to despair?\nNo. No, that would be too easy.\n\nI hide in its shadow\nAnd consume myself endlessly.\n\nAs I fade into nothing,\nYou did not love me enough.\n\nI smile. At last, this is me.\nA final act, a smile."
-},
-{
-  "id": "athousanddays",
-  "title": "A Thousand Days",
-  "date": "",
-  "preview": "Joke is on you. A thousand days.",
-  "text": "A thousand days.\nJoke is on you.\nA thousand days.\nA thousand days.\nI say to myself,\nA thousand days.\nWhy not go for it?\nA thousand days.\nMaybe two thousand.\nMaybe three thousand.\nMaybe the rest of my life.\nA thousand days."
-},
-{
-  "id": "brighterdays",
-  "title": "Brighter Days",
-  "date": "",
-  "preview": "You remind me of soft mornings.",
-  "text": "You remind me of soft mornings,\nThe sun behind the clouds.\nA force, steady and luminous.\nI cannot fully express\nWhat it is you mean to me.\n\nDistance teaches patience,\nThat I may not, should not\nConsume too much of you, too fast.\nLet me be intoxicated by this,\nThis feeling that swept me off my feet.\n\nYou are to me\nWhat I hope to be to you:\nA promise of brighter days."
-},
-{
-  "id": "how",
-  "title": "How?",
-  "date": "",
-  "preview": "How do you do it? That effortless smile.",
-  "text": "How?\nHow do you do it?\nThat effortless smile,\nHeld for a mile.\n\nWhy?\nWhy do you do it?\nThat love for me,\nHeld until infidelity.\n\nI bend the knee.\nYou are a beam of light.\nInto my heart you strut fiercely;\nDarkness recedes with every step.\n\nYou are the hope that marches on\nAs I obey my heartbeat.\nI bend the knee!\nOh! Happily I bend the knee."
-},
-{
-  "id": "petitefleur",
-  "title": "Petite Fleur",
-  "date": "",
-  "preview": "I could not name anyone else.",
-  "text": "I could not name anyone else,\nLest I kill myself and you.\nI could not cherish anyone.\nThe memory of you hovers\nLike dark clouds in November.\n\nI could not say sweet things.\nMy tongue thinks only of your name,\nTwists, and locks my mouth.\nThe picture of you floats above\nAll the good words in my vocabulary.\n\nNo nickname could form itself\nWithout you behind the reason.\nNo sun could shine brighter than\nThe days when you spoke to me.\nNo night could be as dark as\nThe wait for you to say anything to me.\n\nThe past, interwoven by your presence.\nThe future, invisible without it.\nThe present, locked in the eternal\nStruggle between leaving or retrieving you.\n\nI now understand why women\nHad wars waged in their name."
-},
-{
-  "id": "standingstill",
-  "title": "Standing Still",
-  "date": "",
-  "preview": "I miss you every day.",
-  "text": "I miss you every day.\nAt first it was unbearable,\nA newborn crying for his mother.\nAs the day went on,\nSo did the envy.\n\nYou turned into a toy and I into a toddler.\nYou turned into a phone, I into an adolescent.\nYou kept turning and I stopped still\nUntil you became my favorite memory.\n\nJust that, a memory.\nSomething I would mull over continuously,\nSomething on the tip of my tongue,\nNot to be uttered.\nSomething for someone else. I was envious.\n\nAnd slowly but surely you fell to the background\nOf my life.\nAs I woke, went about my day, and slept,\nYou were there but not there."
-},
-{
-  "id": "whitechevy",
-  "title": "White Chevy",
-  "date": "",
-  "preview": "Tinted windows. Florida plate. Panic.",
-  "text": "Tinted windows.\nFlorida plate.\nPanic.\nI drive.\nIt is not you.\nIt is not you.\nDeep breath.\nAnother white Chevy."
-},
-{
-  "id": "parachute",
-  "title": "Parachute",
-  "date": "",
-  "preview": "Safety or safeguard. Purple skin.",
-  "text": "Safety or safeguard.\nPurple skin.\nHang in the air.\nAre you stranded or on your way?\n\nSuspended or descending?\nWhat of the breeze,\nThe altitude, the below?\nDoes it bellow?"
-}
+      "id": "afinalact",
+      "title": "A Final Act",
+      "date": "2026",
+      "preview": "Do not ask me about truth, if all is balanced.",
+      "text": "Do not ask me about truth,\nIf all is balanced.\nI am tilted to the core.\n\nEvery decision is counterargued,\nAnd hope dies with a breath.\nNo greater enemy than the self, the self-aware.\n\nCompassion does not reside here.\nHave I given up to despair?\nNo. No, that would be too easy.\n\nI hide in its shadow\nAnd consume myself endlessly.\n\nAs I fade into nothing,\nYou did not love me enough.\n\nI smile. At last, this is me.\nA final act, a smile."
+    },
+   {
+      "id": "athousanddays",
+      "title": "A Thousand Days",
+      "date": "2026",
+      "preview": "Joke is on you. A thousand days.",
+      "text": "A thousand days.\nJoke is on you.\nA thousand days.\nA thousand days.\nI say to myself,\nA thousand days.\nWhy not go for it?\nA thousand days.\nMaybe two thousand.\nMaybe three thousand.\nMaybe the rest of my life.\nA thousand days."
+    },
+   {
+      "id": "brighterdays",
+      "title": "Brighter Days",
+      "date": "2026",
+      "preview": "You remind me of soft mornings.",
+      "text": "You remind me of soft mornings,\nThe sun behind the clouds.\nA force, steady and luminous.\nI cannot fully express\nWhat it is you mean to me.\n\nDistance teaches patience,\nThat I may not, should not\nConsume too much of you, too fast.\nLet me be intoxicated by this,\nThis feeling that swept me off my feet.\n\nYou are to me\nWhat I hope to be to you:\nA promise of brighter days."
+    },
+   {
+      "id": "how",
+      "title": "How?",
+      "date": "2026",
+      "preview": "How do you do it? That effortless smile.",
+      "text": "How?\nHow do you do it?\nThat effortless smile,\nHeld for a mile.\n\nWhy?\nWhy do you do it?\nThat love for me,\nHeld until infidelity.\n\nI bend the knee.\nYou are a beam of light.\nInto my heart you strut fiercely;\nDarkness recedes with every step.\n\nYou are the hope that marches on\nAs I obey my heartbeat.\nI bend the knee!\nOh! Happily I bend the knee."
+    },
+   {
+      "id": "petitefleur",
+      "title": "Petite Fleur",
+      "date": "2026",
+      "preview": "I could not name anyone else.",
+      "text": "I could not name anyone else,\nLest I kill myself and you.\nI could not cherish anyone.\nThe memory of you hovers\nLike dark clouds in November.\n\nI could not say sweet things.\nMy tongue thinks only of your name,\nTwists, and locks my mouth.\nThe picture of you floats above\nAll the good words in my vocabulary.\n\nNo nickname could form itself\nWithout you behind the reason.\nNo sun could shine brighter than\nThe days when you spoke to me.\nNo night could be as dark as\nThe wait for you to say anything to me.\n\nThe past, interwoven by your presence.\nThe future, invisible without it.\nThe present, locked in the eternal\nStruggle between leaving or retrieving you.\n\nI now understand why women\nHad wars waged in their name."
+    },
+   {
+      "id": "standingstill",
+      "title": "Standing Still",
+      "date": "2026",
+      "preview": "I miss you every day.",
+      "text": "I miss you every day.\nAt first it was unbearable,\nA newborn crying for his mother.\nAs the day went on,\nSo did the envy.\n\nYou turned into a toy and I into a toddler.\nYou turned into a phone, I into an adolescent.\nYou kept turning and I stopped still\nUntil you became my favorite memory.\n\nJust that, a memory.\nSomething I would mull over continuously,\nSomething on the tip of my tongue,\nNot to be uttered.\nSomething for someone else. I was envious.\n\nAnd slowly but surely you fell to the background\nOf my life.\nAs I woke, went about my day, and slept,\nYou were there but not there."
+    },
+   {
+      "id": "whitechevy",
+      "title": "White Chevy",
+      "date": "2026",
+      "preview": "Tinted windows. Florida plate. Panic.",
+      "text": "Tinted windows.\nFlorida plate.\nPanic.\nI drive.\nIt is not you.\nIt is not you.\nDeep breath.\nAnother white Chevy."
+    },
+   {
+      "id": "parachute",
+      "title": "Parachute",
+      "date": "2026",
+      "preview": "Safety or safeguard. Purple skin.",
+      "text": "Safety or safeguard.\nPurple skin.\nHang in the air.\nAre you stranded or on your way?\n\nSuspended or descending?\nWhat of the breeze,\nThe altitude, the below?\nDoes it bellow?"
+    }
   ],
   "opinions": [
     {
