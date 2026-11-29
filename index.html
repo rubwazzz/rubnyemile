@@ -65,14 +65,14 @@ h1,h2{font-family:var(--serif);font-weight:400;letter-spacing:.3px}
 .drawer .body{white-space:pre-line;font-size:17px;line-height:1.95}
 .drawer.verse .body{font-family:var(--serif);font-size:20px;line-height:1.85}
 
-/* poetry: rainfall */
-.rain{display:grid;grid-template-columns:repeat(12,1fr);column-gap:24px;row-gap:8px;align-items:start}
-.poem{border-radius:var(--r);padding:22px 24px;background:var(--surface);text-align:left;transition:background .25s;width:100%}
-.poem:hover,.poem:focus-visible,.poem:active{background:var(--hover)}
+/* poetry: staggered cards */
+.rain{display:flex;gap:28px;align-items:flex-start}
+.col{flex:1;min-width:0;display:flex;flex-direction:column;gap:22px}
+.poem{border-radius:var(--r);padding:22px 24px;background:transparent;transition:background .25s}
+.poem:hover,.poem:active{background:var(--hover)}
 .poem h3{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.3;margin-bottom:2px}
 .poem .m{font-size:13px;color:var(--muted);margin-bottom:12px}
-.poem .v{font-family:var(--serif);font-size:18px;line-height:1.75;white-space:pre-line;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:9;overflow:hidden}
-.poem.open .v{-webkit-line-clamp:unset;overflow:visible}
+.poem .v{font-family:var(--serif);font-size:18px;line-height:1.75;white-space:pre-line}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin:36px 0 12px}
 .tools button{font-size:14px;color:var(--muted);padding:6px 14px;border-radius:999px;background:var(--surface)}
 .tools button:hover{background:var(--hover);color:var(--text)}
@@ -175,21 +175,26 @@ function pickPoems(n) {
   return best;
 }
 
-/* irregular positions; each poem keeps its own box so nothing overlaps */
-const SLOTS = [[1,5],[7,5],[3,6],[8,5],[1,4],[6,6],[2,5],[7,4],[4,5]];
+/* staggered columns: each column starts at a different height */
+const colCount = () => innerWidth > 1000 ? 3 : innerWidth > 760 ? 2 : 1;
 function rainHTML(poems) {
-  const slots = SLOTS.slice().sort(() => Math.random() - .5);
-  return poems.map((p, i) => {
-    const [s, w] = slots[i % slots.length];
-    const drop = Math.floor(Math.random() * 56);
-    return `<button class="poem" style="grid-column:${s} / span ${w};margin-top:${drop}px" aria-expanded="false" onclick="togglePoem(this)">
-      <h3>${esc(p.title)}</h3><div class="m">${esc(p.date)}</div><div class="v">${esc(p.text)}</div></button>`;
-  }).join('');
+  const n = colCount();
+  const cols = Array.from({ length: n }, () => []);
+  poems.forEach((p, i) => cols[i % n].push(p));
+  const drops = [0, 80, 35].sort(() => Math.random() - .5);
+  return cols.map((c, i) =>
+    `<div class="col" style="margin-top:${n > 1 ? drops[i] + Math.floor(Math.random() * 24) : 0}px">` +
+    c.map(p => `<article class="poem"><h3>${esc(p.title)}</h3><div class="m">${esc(p.date)}</div><div class="v">${esc(p.text)}</div></article>`).join('') +
+    `</div>`).join('');
 }
-function togglePoem(el){
-  const open = el.classList.toggle('open');
-  el.setAttribute('aria-expanded', open);
-}
+let lastCols = colCount();
+addEventListener('resize', () => {
+  const n = colCount();
+  if (n !== lastCols && document.getElementById('rain')) {
+    lastCols = n;
+    document.getElementById('rain').innerHTML = rainHTML(shown);
+  }
+});
 
 /* render */
 function row(t, m, p, onclick, id) {
