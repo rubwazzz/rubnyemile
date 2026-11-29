@@ -367,6 +367,54 @@
   "reviews": {
     "books": [],
     "films": [],
-    "places": []
+  "places": [
+  {
+    "id": "sefton",
+    "title": "Sefton",
+    "location": "Richmond, VA",
+    "date": "2024",
+    "preview": "This feels like stepping into someone's house, someone you know and are familiar with.",
+    "text": "This feels like stepping into someone's house, someone you know and are familiar with. The coffee delivers far more often than USPS. The space is long and tall but adequate. It's that friend's house we all seem to gather at on the good and bad days."
+  },
+  {
+    "id": "voyager",
+    "title": "Voyager",
+    "location": "San Jose, CA",
+    "date": "2025",
+    "preview": "A runner's paradise in the heart of the city.",
+    "text": "A runner's paradise in the heart of the city. I stumbled here in an effort to chase what I thought I had lost: my love for good beans and good warm water. This is the place for you if you have ever fallen in love with the color blue. The coffee is a close second."
+  },
+  {
+    "id": "coffeefox",
+    "title": "The Coffee Fox",
+    "location": "Savannah, GA",
+    "date": "2025",
+    "preview": "This is where I discovered kolache and fell in love with coffee all over again.",
+    "text": "This is where I discovered kolache and fell in love with coffee all over again. The space is small with a big heart. Always get your coffee in a mug. You are missing out on the experience."
+  },
+  {
+    "id": "ellacafe",
+    "title": "Ella Cafe",
+    "location": "Coral Springs, FL",
+    "date": "2026",
+    "preview": "This is the kind of place you fall in love with.",
+    "text": "This is the kind of place you fall in love with. You feel at home from the moment you walk in till you leave. It also helps that the coffee is consistently excellent and the baristas are friendly and knowledgeable. The space is quaint and adorable. They stopped me in my tracks on the hunt for the perfect coffee shop."
+  },
+  {
+    "id": "littlenative",
+    "title": "Little Native Coffee Co",
+    "location": "Raleigh, NC",
+    "date": "2026",
+    "preview": "I had been to Raleigh many times before I discovered this place.",
+    "text": "I had been to Raleigh many times before I discovered this place. It felt like a hidden gem to me but all too familiar to those who frequent it daily. Ever been the new member of a friend group? This is that friend group you have for the rest of your life (don't tell my friends). If I haven't mentioned the coffee, it is because it goes without saying. I would like to call this place home."
+  },
+  {
+    "id": "macys",
+    "title": "Macy's European Coffee Shop",
+    "location": "Flagstaff, AZ",
+    "date": "2026",
+    "preview": "This was a small town coffee shop. I keep wanting to use the word nestled.",
+    "text": "This was a small town coffee shop. I keep wanting to use the word nestled. It was in the mountains of Flagstaff, near the Grand Canyon, the kind of place that is cold every morning. The inside was all wood, with art all over the walls. Native American art all over the walls. The place felt like it belonged to its own time, where people said good morning to each other and sat down to have their coffee in quiet. It filled up pretty quickly and you could tell easily who the regulars were. They brought a smile to the faces of the baristas that very few people genuinely receive."
   }
+]
 }
