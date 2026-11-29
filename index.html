@@ -233,7 +233,11 @@ function build() {
 
   const opinions = page('opinions', 'Opinions', `${ops.length} essays`, ops.slice().reverse().map(o => drawerRow('op', o, false)).join(''));
   const soon = (id, t) => page(id, t, '', `<p style="color:var(--muted)">Nothing here yet.</p>`);
-
+ const places = (data.reviews && data.reviews.places) || [];
+  const reviews = page('reviews', 'Reviews', `${places.length} coffee shops`, places.slice().reverse().map(p => {
+    const id = 'place-' + p.id; reg[id] = [p.text, false];
+    return row(p.title, `${p.location} (${p.date})`, p.preview, `toggleDrawer(this,'${id}',...reg['${id}'])`, id);
+  }).join(''));
   const hub = page('letters', 'Letters', `${cats.length} collections`, cats.map(c =>
     row(c.name, `Private · ${(c.letters || []).length} letters`, c.description, `askCat('${esc(c.id)}')`)).join(''));
   const catPages = cats.map(c => page(c.id, c.name, '', (c.letters || []).length
@@ -243,7 +247,7 @@ function build() {
 
   const about = page('about', 'About', '', `<div class="about"><p>I am trying. Most days I fail. Some days I get close. But I keep going.</p><p>This space exists for those who are also trying. For scouts and thinkers. For anyone brave enough to keep an open mind in a world that resists it.</p><p>I don't have all the answers. In fact, I have very few. But I'm willing to sit in the uncertainty with you and figure it out together.</p></div>`);
 
-  $('#main').innerHTML = home + poetry + opinions + soon('reviews', 'Reviews') + soon('recipes', 'Recipes') + hub + catPages + about;
+  $('#main').innerHTML = home + poetry + opinions + reviews + soon('recipes', 'Recipes') + hub + catPages + about;
 }
 
 function reshuffle(){ shown = pickPoems(N); $('#rain').innerHTML = rainHTML(shown); }
